@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>蘇柿小屋</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 所有內容都放在 1774x887 的舞台裡，由 script.js 等比例縮放 -->
+<div id="stage">
+
+    <!-- 開始頁 -->
+    <section id="startScreen" class="screen">
+        <button id="enterHouseButton" type="button">
+            <img src="images/enter-house.png" alt="進入生日小屋">
+        </button>
+    </section>
+
+    <!-- 生日小屋 -->
+    <section id="roomScreen" class="screen hidden">
+        <button class="roomObject" id="giftBox" type="button"><img src="images/gift-box.png" alt="禮物盒"></button>
+        <button class="roomObject" id="rocket" type="button"><img src="images/rocket.png" alt="小火箭"></button>
+        <button class="roomObject" id="chocolateCake" type="button"><img src="images/chocolate-cake.png" alt="巧克力蛋糕"></button>
+        <button class="roomObject" id="albumButton" type="button"><img src="images/album.png" alt="相簿"></button>
+        <button class="roomObject" id="catTeaser" type="button"><img src="images/cat-teaser.png" alt="逗貓棒"></button>
+
+        <img id="mouPet" class="roomPet" src="images/mou-normal.png" alt="回眸">
+        <img id="shiPet" class="roomPet" src="images/shi-normal.png" alt="柿子">
+        <img id="mouSpeech" class="speech hidden" src="images/mou-speech.png" alt="生日快樂">
+        <img id="shiSpeech" class="speech hidden" src="images/shi-speech.png" alt="我愛你">
+    </section>
+
+    <!-- 寵物小屋 -->
+    <section id="petScreen" class="screen hidden">
+        <button id="petReturn" type="button"><img src="images/return.png" alt="返回小屋"></button>
+        <button id="petPrevious" class="petArrow" type="button"><img src="images/left.png" alt="上一隻"></button>
+        <button id="petNext" class="petArrow" type="button"><img src="images/right.png" alt="下一隻"></button>
+        <img id="petMain" src="images/mou-normal.png" alt="寵物">
+        <div id="petName"></div>
+        <button id="transformButton" type="button"><img src="images/transform.png" alt="變身"></button>
+        <button id="foodButton" type="button"><img src="images/cake-whole.png" alt="餵食蛋糕"></button>
+        <img id="feedingCake" class="hidden" src="images/cake-whole.png" alt="蛋糕">
+    </section>
+
+    <!-- 禮物盒：賀卡 -->
+    <section id="giftLayer" class="layer overlayLayer">
+        <div class="dim"></div>
+        <div class="page">
+            <button class="pgClose" data-close="giftLayer" type="button"><img src="images/close.png" alt="關閉"></button>
+            <button class="pgLeft" id="giftPrevious" type="button"><img src="images/left.png" alt="上一頁"></button>
+            <img id="giftCardImage" src="images/card-1.png" alt="生日賀卡">
+            <button class="pgRight" id="giftNext" type="button"><img src="images/right.png" alt="下一頁"></button>
+            <div class="pageNumber" id="giftPageNumber">1 / 2</div>
+        </div>
+    </section>
+
+    <!-- 相簿：縮圖 -->
+    <section id="albumLayer" class="layer overlayLayer">
+        <div class="dim"></div>
+        <div class="page">
+            <button class="pgClose" data-close="albumLayer" type="button"><img src="images/close.png" alt="關閉"></button>
+            <button class="pgLeft" id="albumPrevious" type="button"><img src="images/left.png" alt="上一頁"></button>
+            <div id="albumGrid"></div>
+            <button class="pgRight" id="albumNext" type="button"><img src="images/right.png" alt="下一頁"></button>
+            <div class="pageNumber" id="albumPageNumber">1 / 6</div>
+        </div>
+    </section>
+
+    <!-- 相簿：大圖 -->
+    <section id="photoLayer" class="layer overlayLayer">
+        <div class="dim"></div>
+        <div class="page">
+            <button class="pgClose" data-close="photoLayer" type="button"><img src="images/close.png" alt="關閉"></button>
+            <button class="pgLeft" id="photoPrevious" type="button"><img src="images/left.png" alt="上一張"></button>
+            <div id="photoFrame"><img id="largePhoto" src="" alt="相片"></div>
+            <button class="pgRight" id="photoNext" type="button"><img src="images/right.png" alt="下一張"></button>
+            <button id="exitPhotoView" type="button"><img src="images/exit-view.png" alt="退出欣賞模式"></button>
+        </div>
+    </section>
+
+    <!-- 小火箭：影片 -->
+    <section id="mvLayer" class="layer celebration">
+        <div class="dim"></div>
+        <div class="sparkles"></div>
+        <div class="celebContent">
+            <div id="mvBox">
+                <video id="rocketVideo" src="video/rocket-video.mp4" preload="none" playsinline controls controlsList="nodownload noremoteplayback"></video>
+            </div>
+            <button class="exitCelebration" type="button"><img src="images/close-celebration.png" alt="關閉慶生模式"></button>
+        </div>
+    </section>
+
+    <!-- 大蛋糕展示 -->
+    <section id="cakeLayer" class="layer celebration">
+        <div class="dim"></div>
+        <div class="sparkles"></div>
+        <div class="celebContent">
+            <div id="showcase">
+                <img id="eaterLeft" class="eater" src="images/cake-whole.png" alt="">
+                <img id="bigCake" src="images/chocolate-cake.png" alt="生日蛋糕">
+                <img id="eaterRight" class="eater" src="images/cake-whole.png" alt="">
+                <div id="wishText"></div>
+                <div id="wishHint">點蛋糕有小祝福</div>
+            </div>
+            <button class="exitCelebration" type="button"><img src="images/close-celebration.png" alt="關閉慶生模式"></button>
+        </div>
+    </section>
+
+    <!-- 音樂控制（所有頁面共用） -->
+    <div id="musicPanel">
+        <button id="musicToggle" type="button" aria-label="音樂開關"><img src="images/music.png" alt="音樂"></button>
+        <div id="volumeBox"><input id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="音量"></div>
+    </div>
+
+    <!-- 貓爪（摸摸寵物時跟著游標） -->
+    <img id="paw" class="hidden" src="images/paw.png" alt="">
+</div>
+
+<div id="rotateTip">請將手機轉為橫向觀看</div>
+
+<script src="script.js"></script>
+</body>
+</html>
